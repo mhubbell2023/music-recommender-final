@@ -1,0 +1,100 @@
+﻿Loading songs from data/songs.csv...
+
+High-Energy Pop ù Reliable Recommendations
+=============================================
+
+1. Sunrise City
+   Artist: Neon Echo
+   Score: 0.98
+   Reliability: High
+   Reasons:
+   - Genre matches your preference: pop
+   - Mood matches your preference: happy
+   - Energy similarity is 0.92 (song: 0.82, target: 0.90)
+
+2. Gym Hero
+   Artist: Max Pulse
+   Score: 0.69
+   Reliability: Moderate
+   Reasons:
+   - Genre matches your preference: pop
+   - Mood 'intense' differs from your preference 'happy'
+   - Energy similarity is 0.97 (song: 0.93, target: 0.90)
+
+Reliability Summary
+-------------------
+Recommendations returned: 2
+Weak matches rejected: 16
+Average match score: 0.83
+Warning: Only 2 of 5 requested recommendations met the minimum score.
+Warning: Some recommendations only partially match your preferences.
+
+Chill Lofi ù Reliable Recommendations
+========================================
+
+1. Library Rain
+   Artist: Paper Lanterns
+   Score: 0.95
+   Reliability: High
+   Reasons:
+   - Genre matches your preference: lofi
+   - Mood matches your preference: chill
+   - Energy similarity is 0.85 (song: 0.35, target: 0.20)
+
+2. Midnight Coding
+   Artist: LoRoom
+   Score: 0.93
+   Reliability: High
+   Reasons:
+   - Genre matches your preference: lofi
+   - Mood matches your preference: chill
+   - Energy similarity is 0.78 (song: 0.42, target: 0.20)
+
+3. Focus Flow
+   Artist: LoRoom
+   Score: 0.64
+   Reliability: Moderate
+   Reasons:
+   - Genre matches your preference: lofi
+   - Mood 'focused' differs from your preference 'chill'
+   - Energy similarity is 0.80 (song: 0.40, target: 0.20)
+
+Reliability Summary
+-------------------
+Recommendations returned: 3
+Weak matches rejected: 15
+Average match score: 0.84
+Warning: Only 3 of 5 requested recommendations met the minimum score.
+Warning: Some recommendations only partially match your preferences.
+
+Intense Rock ù Reliable Recommendations
+==========================================
+
+1. Storm Runner
+   Artist: Voltline
+   Score: 0.99
+   Reliability: High
+   Reasons:
+   - Genre matches your preference: rock
+   - Mood matches your preference: intense
+   - Energy similarity is 0.96 (song: 0.91, target: 0.95)
+
+Reliability Summary
+-------------------
+Recommendations returned: 1
+Weak matches rejected: 17
+Average match score: 0.99
+Warning: Only 1 of 5 requested recommendations met the minimum score.
+
+Unsupported Preferences ù Reliable Recommendations
+=====================================================
+
+Reliability Summary
+-------------------
+Recommendations returned: 0
+Weak matches rejected: 18
+Average match score: 0.00
+Warning: No reliable recommendations found for this profile.
+
+Invalid Energy ù Validation Error
+Warning: Energy must be between 0 and 1.
