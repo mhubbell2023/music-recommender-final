@@ -1,0 +1,129 @@
+
+High-Energy Pop — Top 5 Recommendations
+=======================================
+
+1. Sunrise City
+   Artist: Neon Echo
+   Score: 0.98
+   Reasons:
+   - Genre matches your preference: pop
+   - Mood matches your preference: happy
+   - Energy similarity is 0.92 (song: 0.82, target: 0.90)
+
+2. Gym Hero
+   Artist: Max Pulse
+   Score: 0.69
+   Reasons:
+   - Genre matches your preference: pop
+   - Mood 'intense' differs from your preference 'happy'
+   - Energy similarity is 0.97 (song: 0.93, target: 0.90)
+
+3. Rooftop Lights
+   Artist: Indigo Parade
+   Score: 0.56
+   Reasons:
+   - Genre 'indie pop' differs from your preference 'pop'
+   - Mood matches your preference: happy
+   - Energy similarity is 0.86 (song: 0.76, target: 0.90)
+
+4. Storm Runner
+   Artist: Voltline
+   Score: 0.30
+   Reasons:
+   - Genre 'rock' differs from your preference 'pop'
+   - Mood 'intense' differs from your preference 'happy'
+   - Energy similarity is 0.99 (song: 0.91, target: 0.90)
+
+5. Backbeat Revolution
+   Artist: Copper District
+   Score: 0.29
+   Reasons:
+   - Genre 'funk' differs from your preference 'pop'
+   - Mood 'energetic' differs from your preference 'happy'
+   - Energy similarity is 0.98 (song: 0.88, target: 0.90)
+
+Chill Lofi — Top 5 Recommendations
+==================================
+
+1. Library Rain
+   Artist: Paper Lanterns
+   Score: 0.95
+   Reasons:
+   - Genre matches your preference: lofi
+   - Mood matches your preference: chill
+   - Energy similarity is 0.85 (song: 0.35, target: 0.20)
+
+2. Midnight Coding
+   Artist: LoRoom
+   Score: 0.93
+   Reasons:
+   - Genre matches your preference: lofi
+   - Mood matches your preference: chill
+   - Energy similarity is 0.78 (song: 0.42, target: 0.20)
+
+3. Focus Flow
+   Artist: LoRoom
+   Score: 0.64
+   Reasons:
+   - Genre matches your preference: lofi
+   - Mood 'focused' differs from your preference 'chill'
+   - Energy similarity is 0.80 (song: 0.40, target: 0.20)
+
+4. Spacewalk Thoughts
+   Artist: Orbit Bloom
+   Score: 0.58
+   Reasons:
+   - Genre 'ambient' differs from your preference 'lofi'
+   - Mood matches your preference: chill
+   - Energy similarity is 0.92 (song: 0.28, target: 0.20)
+
+5. Velvet Rain
+   Artist: Sable Choir
+   Score: 0.29
+   Reasons:
+   - Genre 'classical' differs from your preference 'lofi'
+   - Mood 'melancholic' differs from your preference 'chill'
+   - Energy similarity is 0.98 (song: 0.22, target: 0.20)
+
+Intense Rock — Top 5 Recommendations
+====================================
+
+1. Storm Runner
+   Artist: Voltline
+   Score: 0.99
+   Reasons:
+   - Genre matches your preference: rock
+   - Mood matches your preference: intense
+   - Energy similarity is 0.96 (song: 0.91, target: 0.95)
+
+2. Gym Hero
+   Artist: Max Pulse
+   Score: 0.59
+   Reasons:
+   - Genre 'pop' differs from your preference 'rock'
+   - Mood matches your preference: intense
+   - Energy similarity is 0.98 (song: 0.93, target: 0.95)
+
+3. Ember Skies
+   Artist: Ironwood
+   Score: 0.59
+   Reasons:
+   - Genre 'metal' differs from your preference 'rock'
+   - Mood matches your preference: intense
+   - Energy similarity is 0.98 (song: 0.97, target: 0.95)
+
+4. Backbeat Revolution
+   Artist: Copper District
+   Score: 0.28
+   Reasons:
+   - Genre 'funk' differs from your preference 'rock'
+   - Mood 'energetic' differs from your preference 'intense'
+   - Energy similarity is 0.93 (song: 0.88, target: 0.95)
+
+5. Sunrise City
+   Artist: Neon Echo
+   Score: 0.26
+   Reasons:
+   - Genre 'pop' differs from your preference 'rock'
+   - Mood 'happy' differs from your preference 'intense'
+   - Energy similarity is 0.87 (song: 0.82, target: 0.95)
