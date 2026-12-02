@@ -1,16 +1,17 @@
 """
-Command line runner for the Music Recommender Simulation.
+Command line runner for the Music Recommender System.
 
-This file helps you quickly run and test your recommender.
-
-You will implement the functions in recommender.py:
-- load_songs
-- score_song
-- recommend_songs
+Demonstrates recommendation scoring, reliability filtering,
+input and output validation, and adversarial profile testing.
 """
 
 from .recommender import load_songs, recommend_songs
 from .reliability import evaluate_recommendations, classify_reliability
+from .validation import (
+    validate_preferences,
+    validate_k,
+    validate_recommendations
+)
 
 
 def main() -> None:
@@ -31,6 +32,16 @@ def main() -> None:
             "favorite_genre": "rock",
             "favorite_mood": "intense",
             "target_energy": 0.95
+        },
+        "Unsupported Preferences": {
+            "favorite_genre": "experimental",
+            "favorite_mood": "mysterious",
+            "target_energy": 0.5
+        },
+        "Invalid Energy": {
+            "favorite_genre": "pop",
+            "favorite_mood": "happy",
+            "target_energy": 1.5
         }
     }
 
@@ -41,14 +52,33 @@ def main() -> None:
             "energy": profile["target_energy"]
         }
 
-                # Rank all songs before applying reliability filtering.
-        recommendations = recommend_songs(
-            user_prefs, songs, k=len(songs)
-        )
+        k = 5
 
-        report = evaluate_recommendations(
-            recommendations, k=5, min_score=0.60
-        )
+        try:
+            # Validate inputs before generating recommendations.
+            validate_preferences(user_prefs)
+            validate_k(k)
+
+            # Score and rank the entire song catalog.
+            recommendations = recommend_songs(
+                user_prefs, songs, k=len(songs)
+            )
+
+            # Validate ranked outputs before filtering.
+            validate_recommendations(recommendations)
+
+            # Apply reliability filtering.
+            report = evaluate_recommendations(
+                recommendations, k=k, min_score=0.60
+            )
+
+            # Validate final recommendations.
+            validate_recommendations(report.recommendations)
+
+        except ValueError as error:
+            print(f"\n{profile_name} — Validation Error")
+            print(f"Warning: {error}")
+            continue
 
         print(f"\n{profile_name} — Reliable Recommendations")
         print("=" * (len(profile_name) + 30))
