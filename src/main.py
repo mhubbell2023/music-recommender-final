@@ -10,6 +10,7 @@ You will implement the functions in recommender.py:
 """
 
 from .recommender import load_songs, recommend_songs
+from .reliability import evaluate_recommendations, classify_reliability
 
 
 def main() -> None:
@@ -40,21 +41,40 @@ def main() -> None:
             "energy": profile["target_energy"]
         }
 
-        recommendations = recommend_songs(user_prefs, songs, k=5)
+                # Rank all songs before applying reliability filtering.
+        recommendations = recommend_songs(
+            user_prefs, songs, k=len(songs)
+        )
 
-        print(f"\n{profile_name} — Top 5 Recommendations")
-        print("=" * (len(profile_name) + 24))
+        report = evaluate_recommendations(
+            recommendations, k=5, min_score=0.60
+        )
 
-        for rank, rec in enumerate(recommendations, start=1):
+        print(f"\n{profile_name} — Reliable Recommendations")
+        print("=" * (len(profile_name) + 30))
+
+        for rank, rec in enumerate(
+            report.recommendations, start=1
+        ):
             song, score, explanation = rec
 
             print(f"\n{rank}. {song['title']}")
             print(f"   Artist: {song['artist']}")
             print(f"   Score: {score:.2f}")
+            print(f"   Reliability: {classify_reliability(score)}")
             print("   Reasons:")
 
             for reason in explanation.split("; "):
                 print(f"   - {reason}")
+
+        print("\nReliability Summary")
+        print("-------------------")
+        print(f"Recommendations returned: {len(report.recommendations)}")
+        print(f"Weak matches rejected: {report.rejected_count}")
+        print(f"Average match score: {report.average_score:.2f}")
+
+        for warning in report.warnings:
+            print(f"Warning: {warning}")
 
 
 if __name__ == "__main__":
