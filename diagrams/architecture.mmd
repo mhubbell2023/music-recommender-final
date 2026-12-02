@@ -1,0 +1,17 @@
+
+flowchart TD
+    A[User Preferences] --> B[Input Validation]
+    B --> C{Valid Input?}
+    C -->|No| D[Validation Error]
+    C -->|Yes| E[Recommendation Engine]
+    F[Song Catalog CSV] --> E
+    E --> G[Weighted Scoring and Ranking]
+    G --> H[Ranked Output Validation]
+    H --> I[Reliability Engine]
+    I --> J[Filter Weak Matches]
+    J --> K[Final Output Validation]
+    K --> L[Recommendation Report]
+    L --> M[Ranked Songs and Explanations]
+    L --> N[Reliability Labels and Warnings]
+    H -->|Invalid Output| D
+    K -->|Invalid Output| D
