@@ -1,141 +1,244 @@
-# 🎧 Model Card: Music Recommender Simulation
 
-## 1. Model Name  
+# Model Card — Reliability-Enhanced Music Recommender
 
-Give your model a short, descriptive name.  
-Example: FindaTune  
+## 1. Model Overview
 
----
+**Model Name:** Reliability-Enhanced Music Recommender
 
-## 2. Intended Use  
+**Original Project:** CodePath Module 3 — Music Recommender Simulation
 
-Describe what your recommender is designed to do and who it is for. 
+**Model Type:** Content-based recommendation system
 
-Prompts:  
+**Implementation:** Python
 
-- What kind of recommendations does it generate  
-- What assumptions does it make about the user  
-- Is this for real users or classroom exploration  
+The system recommends songs based on a user's preferred genre, mood, and energy level. It uses weighted preference scoring to rank songs and generate human-readable explanations.
 
-My music recommender is designed to suggest songs based on a user's preferred genre, mood, and energy level. It assumes users have specific musical preferences that can be used to find similar songs. This system is a simple classroom simulation designed to explore how recommendation algorithms work rather than a platform for real users.
----
+The enhanced version introduces reliability filtering, input and output validation, and warning mechanisms to improve the transparency and predictability of recommendations.
 
-## 3. How the Model Works  
+The system uses a deterministic scoring algorithm rather than a trained machine learning model.
 
-Explain your scoring approach in simple language.  
+## 2. Intended Use
 
-Prompts:  
+The system is intended to demonstrate content-based recommendation techniques and reliability mechanisms in a small-scale educational prototype.
 
-- What features of each song are used (genre, energy, mood, etc.)  
-- What user preferences are considered  
-- How does the model turn those into a score  
-- What changes did you make from the starter logic  
+Appropriate uses include:
 
-Avoid code here. Pretend you are explaining the idea to a friend who does not program.
+- Recommending songs based on predefined musical preferences.
+- Demonstrating explainable recommendation scoring.
+- Exploring reliability filtering and abstention.
+- Evaluating AI system behavior under unexpected inputs.
 
-My music recommender scores songs by comparing their genre, mood, and energy level to the user's preferences. Genre matches account for 40% of the score, mood matches account for 30%, and energy similarity makes up the remaining 30%. Songs receive higher scores when their features closely match what the user enjoys. I improved the starter logic by adding weighted scoring, calculating how close a song's energy is to the user's target, and providing reasons explaining each recommendation. The system then ranks the songs by their scores and recommends the top five.
+The system is not intended to serve as a production-level music recommendation platform.
 
----
+## 3. Data and Model Inputs
 
-## 4. Data  
+The system uses a CSV catalog containing 18 songs.
 
-Describe the dataset the model uses.  
+Available song attributes include:
 
-Prompts:  
+- Song title and artist
+- Genre
+- Mood
+- Energy
+- Tempo
+- Valence
+- Danceability
+- Acousticness
 
-- How many songs are in the catalog  
-- What genres or moods are represented  
-- Did you add or remove data  
-- Are there parts of musical taste missing in the dataset  
+The current recommendation algorithm uses genre, mood, and energy.
 
-My music recommender uses a CSV dataset that originally contained 10 songs, which I expanded by adding songs from different genres and moods. The catalog includes genres such as pop, rock, lofi, hip-hop, metal, and classical, with moods ranging from happy and energetic to chill and intense. I added songs to increase the variety of recommendations and better represent different musical preferences. However, the dataset is still relatively small and does not capture every genre, mood, or aspect of musical taste, which limits the variety of recommendations.
+| Input Feature | Weight |
+|---|---:|
+| Genre | 40% |
+| Mood | 30% |
+| Energy | 30% |
 
----
+The system does not collect personal information, listening histories, or demographic data.
 
-## 5. Strengths  
+## 4. Model Outputs
 
-Where does your system seem to work well  
+The system produces ranked song recommendations containing:
 
-Prompts:  
+- Song title and artist.
+- Match score between 0 and 1.
+- Reliability classification.
+- Explanations of preference matches and mismatches.
 
-- User types for which it gives reasonable results  
-- Any patterns you think your scoring captures correctly  
-- Cases where the recommendations matched your intuition  
+It also produces a reliability summary containing the number of accepted recommendations, rejected weak matches, average accepted match score, and relevant warnings.
 
-My recommender works well for users with clear genre, mood, and energy preferences. It correctly ranks songs higher when they closely match what the user likes. The High-Energy Pop, Chill Lofi, and Intense Rock profiles all received recommendations that made sense. Overall, the system does a good job of identifying songs with similar musical features.
+When no recommendations meet the minimum threshold, the system abstains.
 
----
+## 5. Reliability and Guardrails
 
-## 6. Limitations and Bias 
+The enhanced system uses the following reliability thresholds:
 
-Where the system struggles or behaves unfairly. 
+| Match Score | Reliability | Behavior |
+|---|---|---|
+| 0.80 to 1.00 | High | Accept |
+| 0.60 to below 0.80 | Moderate | Accept with warning |
+| Below 0.60 | Low | Reject |
 
-Prompts:  
+These classifications are based on heuristic preference similarity scores and should not be interpreted as calibrated confidence probabilities.
 
-- Features it does not consider  
-- Genres or moods that are underrepresented  
-- Cases where the system overfits to one preference  
-- Ways the scoring might unintentionally favor some users  
+Additional guardrails include:
 
-My music recommender has several limitations because it only considers genre, mood, and energy when ranking songs. It does not account for other important features such as tempo or a user's listening history. The system may also favor genres and moods that are more heavily represented in the dataset, making it harder for users with less common preferences to receive accurate recommendations. During my experiment, I found that increasing the energy weight caused songs with unrelated genres and moods to receive higher scores simply because their energy levels were similar. Additionally, the system treats related genres, such as pop and indie pop, as completely different categories, which can limit recommendation variety and favor users whose preferences exactly match the dataset's labels.
+- Validation of required preference fields.
+- Rejection of invalid or non-finite energy values.
+- Validation of recommendation counts.
+- Verification of output score ranges.
+- Verification of recommendation ranking.
+- Checks for missing song titles and explanations.
+- Descriptive errors and warnings.
 
+These mechanisms improve system predictability and prevent certain invalid or weak outputs from being presented.
 
----
+## 6. Evaluation and Performance
 
-## 7. Evaluation  
+The baseline and enhanced systems were evaluated using the same catalog and weighted scoring algorithm.
 
-How you checked whether the recommender behaved as expected. 
+| Metric | Baseline | Enhanced |
+|---|---:|---:|
+| Recommendations returned | 15 | 6 |
+| Weak recommendations returned | 9 | 0 |
+| Weak recommendation rate | 60% | 0% |
 
-Prompts:  
+The enhanced system successfully filtered all recommendations below the selected minimum threshold across the three original profiles.
 
-- Which user profiles you tested  
-- What you looked for in the recommendations  
-- What surprised you  
-- Any simple tests or comparisons you ran  
+Two additional adversarial profiles were evaluated.
 
-No need for numeric metrics unless you created some.
+| Test Scenario | Expected Behavior | Result |
+|---|---|---|
+| Unsupported genre and mood | Abstain and display a warning | PASS |
+| Invalid energy value of 1.5 | Reject input without crashing | PASS |
 
-## Evaluation
+The project includes 42 automated test cases covering recommendation logic, reliability filtering, validation, and end-to-end integration.
 
-I evaluated my music recommender using three different user profiles: High-Energy Pop, Chill Lofi, and Intense Rock. I examined the top five recommendations for each profile to determine whether the songs matched the user's preferred genre, mood, and energy level. Overall, the recommendations made sense, but I noticed that some songs ranked highly despite having different genres or moods. I also experimented with increasing the energy weight from 30% to 60%, which caused songs with similar energy levels to rank higher even when their other attributes did not match. This showed me that changing the weights can significantly affect the results without necessarily improving recommendation quality.
+Detailed results are available in [System Evaluation](evaluation/evaluation.md).
 
-### Profile Comparisons
+The evaluation demonstrates improved output control but does not establish improved recommendation accuracy based on real user satisfaction.
 
-**High-Energy Pop vs. Chill Lofi:** High-Energy Pop recommended upbeat songs like Sunrise City, while Chill Lofi favored calmer songs like Library Rain. This makes sense because the profiles have different genre, mood, and energy preferences.
+## 7. Limitations and Potential Bias
 
-**High-Energy Pop vs. Intense Rock:** Both profiles preferred high-energy music, but their top recommendations were different. Sunrise City ranked first for Pop, while Storm Runner ranked first for Rock. Interestingly, Gym Hero appeared near the top of both lists because its high energy and matching attributes made it suitable for both profiles, despite not matching every preference.
+### Limited Dataset
 
-**Chill Lofi vs. Intense Rock:** These profiles produced very different recommendations because their energy targets were almost opposite. Chill Lofi favored low-energy songs like Midnight Coding, while Intense Rock preferred high-energy songs like Storm Runner and Ember Skies.
+The catalog contains only 18 songs, which limits the variety of recommendations available.
 
-### Key Finding
+Users whose musical preferences are underrepresented in the catalog may receive fewer recommendations or no recommendations at all.
 
-One surprising result was that Gym Hero ranked second for the High-Energy Pop profile even though its mood was intense rather than happy. This happened because the song matched the preferred pop genre and had an energy level very close to the user's target. The experiment demonstrated that my recommender follows its scoring rules consistently, but those rules do not always perfectly represent a person's musical taste.
+### Feature Selection
 
----
+The system uses only genre, mood, and energy when calculating match scores.
 
-## 8. Future Work  
+Other potentially useful characteristics, such as tempo, acousticness, and danceability, are available but are not currently incorporated into the scoring algorithm.
 
-Ideas for how you would improve the model next.  
+### Exact Matching
 
-Prompts:  
+Genre and mood comparisons rely on exact matches. Related genres may therefore receive lower scores despite having similar musical characteristics.
 
-- Additional features or preferences  
-- Better ways to explain recommendations  
-- Improving diversity among the top results  
-- Handling more complex user tastes  
+For example, indie pop may be treated as a genre mismatch for a user who prefers pop.
 
-In the future, I would improve my recommender by adding more song features like tempo, artist, and listening history. I would also expand the dataset to include more genres and moods. Another improvement would be making the recommendations more diverse and providing clearer explanations for why each song was selected. This would help the system better understand users with more complex musical preferences.
+### Heuristic Reliability Thresholds
 
----
+The reliability thresholds were manually selected and have not been calibrated using real user feedback.
 
-## 9. Personal Reflection  
+A high match score does not guarantee that a user will enjoy a recommended song.
 
-A few sentences about your experience.  
+### Recommendation Diversity
 
-Prompts:  
+Strict filtering may exclude songs outside a user's established preferences, reducing opportunities for musical discovery.
 
-- What you learned about recommender systems  
-- Something unexpected or interesting you discovered  
-- How this changed the way you think about music recommendation apps 
+### Lack of Personalization Over Time
 
-My biggest learning moment was seeing how changing the scoring weights affected the recommendations. AI tools helped me write code, debug errors, and improve my algorithm, but I still needed to test the results to make sure they made sense. I was surprised that a simple scoring system could produce recommendations that felt personalized. If I continued this project, I would add more song features, expand the dataset, and use listening history to improve the results.
+The system does not learn from listening history, likes, skips, or other user interactions.
+
+### Evaluation Limitations
+
+The system was evaluated using predefined profiles rather than real-world user studies.
+
+Additional testing with a larger catalog and real users would be necessary before considering production deployment.
+
+## 8. Responsible AI and Human Oversight
+
+The system is designed to communicate its limitations rather than present every recommendation as equally suitable.
+
+Reliability labels, explanations, and warnings allow users to understand why recommendations were selected and where preference mismatches exist.
+
+The system can also abstain when it cannot identify suitable recommendations.
+
+However, human judgment remains important when evaluating whether a recommendation is genuinely useful. Automated tests and match scores cannot fully measure subjective musical preferences.
+
+## 9. AI Collaboration Reflection
+
+### How I Collaborated With AI
+
+I used AI throughout the development process to help plan the project extension, review existing code, implement new features, generate automated tests, debug issues, and prepare documentation.
+
+Rather than generating the entire project at once, I worked incrementally. I reviewed suggested changes, implemented individual components, ran automated tests, inspected application outputs, and committed changes throughout development.
+
+This approach helped me understand how the individual components worked together and made it easier to identify problems before moving on to additional features.
+
+### AI Suggestion I Accepted
+
+One AI suggestion I accepted was separating the reliability mechanism and validation guardrails into independent Python modules.
+
+This allowed the original recommendation algorithm to remain largely unchanged while introducing additional functionality around it.
+
+I accepted this suggestion because it improved modularity, maintainability, and testability. It also made it possible to compare the baseline and enhanced systems without changing the underlying scoring algorithm.
+
+### AI Suggestion I Revised
+
+During development, I reviewed the original recommendation implementation and the existing automated tests.
+
+The initial tests were too permissive because they checked whether a recommendation or explanation was returned without sufficiently verifying its correctness.
+
+Rather than accepting passing tests as evidence that the implementation was correct, I strengthened the tests to verify ranking order and meaningful explanations.
+
+The improved tests exposed placeholder behavior in the original recommender class. I then corrected the implementation and verified that the updated tests passed.
+
+This experience reinforced the importance of revising AI-assisted implementations and testing strategies when they do not provide sufficient evidence of correctness.
+
+### How I Verified AI-Generated Work
+
+I verified the implementation through:
+
+- Automated unit tests.
+- Parameterized edge-case tests.
+- End-to-end integration tests.
+- Manual inspection of recommendation outputs.
+- Baseline and enhanced system comparisons.
+- Adversarial input testing.
+
+These methods helped ensure that the generated code behaved as intended rather than simply appearing correct.
+
+### What I Learned About Responsible AI
+
+This project reinforced that AI-generated code and AI system outputs should not automatically be trusted.
+
+One of the most important lessons was that a system should recognize when it cannot produce a suitable result. Returning fewer recommendations with clear warnings can be more appropriate than presenting weak results simply to satisfy a requested output count.
+
+I also learned that reliability measurements must be interpreted carefully. Although filtering increased average recommendation scores, this does not prove that users would enjoy the recommendations more.
+
+Responsible AI development requires meaningful evaluation, transparent communication of limitations, and human oversight throughout the development process.
+
+## 10. Future Improvements
+
+Potential future improvements include:
+
+- Expanding the song catalog.
+- Incorporating additional musical attributes.
+- Supporting similarity between related genres.
+- Collecting real user feedback.
+- Calibrating reliability thresholds.
+- Improving recommendation diversity.
+- Evaluating performance across a wider variety of user preferences.
+
+These improvements would help address the limitations of the current prototype.
+
+## 11. Supporting Documentation
+
+- [Project README](README.md)
+- [System Architecture](diagrams/architecture.mmd)
+- [Detailed Evaluation](evaluation/evaluation.md)
+- [Baseline Results](evaluation/baseline_results.txt)
+- [Enhanced Results](evaluation/enhanced_results.txt)
+- [Automated Tests](tests/)

@@ -324,6 +324,62 @@ Through incremental development and testing, I learned how reliability mechanism
 
 A more detailed responsible-AI reflection, including AI collaboration decisions and system limitations, is available in the [Model Card](model_card.md).
 
+
+## Reproducible Execution Evidence
+
+The following commands reproduce the system's demonstration
+and automated testing results.
+
+### Run the Recommendation System
+
+```powershell
+python -m src.main
+```
+
+This command evaluates five predefined user profiles,
+including normal preferences, unsupported preferences,
+and invalid inputs.
+
+### Run Automated Tests
+
+```powershell
+python -m pytest -v
+```
+
+The test suite contains 42 automated test cases covering
+recommendation logic, reliability filtering, validation
+guardrails, and end-to-end integration.
+
+### Reproduce Evaluation Logs
+
+```powershell
+python -m src.main | Out-File -Encoding utf8 evaluation/enhanced_results.txt
+```
+
+### Verified System Behavior
+
+| Input Scenario | Expected Behavior | Actual Result | Status |
+|---|---|---|---|
+| High-Energy Pop | Return suitable matches | 2 recommendations returned | PASS |
+| Chill Lofi | Return suitable matches | 3 recommendations returned | PASS |
+| Intense Rock | Return limited suitable matches | 1 recommendation returned | PASS |
+| Unsupported Preferences | Abstain and warn the user | 0 recommendations returned | PASS |
+| Invalid Energy (1.5) | Reject invalid input | Validation error displayed | PASS |
+
+The sample interactions above provide the corresponding
+inputs and recommendation outputs.
+
+Complete execution evidence:
+
+- [Baseline Execution Log](evaluation/baseline_results.txt)
+- [Enhanced Execution Log](evaluation/enhanced_results.txt)
+- [Detailed Evaluation Results](evaluation/evaluation.md)
+- [Automated Test Results](evaluation/test_results.txt)
+
+## Portfolio Reflection: What This Project Says About Me as an AI Engineer
+
+This project demonstrates my ability to take an existing AI system, identify its limitations, and implement meaningful improvements through a structured software engineering process. Rather than focusing only on adding features, I prioritized reliability, explainability, validation, and testing. I used AI as a development assistant while maintaining responsibility for verifying the implementation and evaluating its outputs. Through incremental development, automated testing, and quantitative evaluation, I demonstrated my ability to build AI systems that are not only functional but also transparent, maintainable, and capable of recognizing their limitations.
+
 ## Acknowledgments
 
 This project extends the CodePath Module 3 Music Recommender Simulation and was developed as an applied AI final project.
