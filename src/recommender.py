@@ -1,5 +1,5 @@
 from typing import List, Dict, Tuple, Optional
-from dataclasses import dataclass
+from dataclasses import dataclass, asdict
 import csv
 from pathlib import Path
 
@@ -33,19 +33,38 @@ class UserProfile:
 
 class Recommender:
     """
-    OOP implementation of the recommendation logic.
-    Required by tests/test_recommender.py
+    Object-oriented interface for the recommendation engine.
+    Uses the shared scoring algorithm to ensure consistent results.
     """
+
     def __init__(self, songs: List[Song]):
         self.songs = songs
 
+    def _get_preferences(self, user: UserProfile) -> Dict:
+        return {
+            "genre": user.favorite_genre,
+            "mood": user.favorite_mood,
+            "energy": user.target_energy
+        }
+
     def recommend(self, user: UserProfile, k: int = 5) -> List[Song]:
-        # TODO: Implement recommendation logic
-        return self.songs[:k]
+        user_prefs = self._get_preferences(user)
+
+        ranked_songs = sorted(
+            self.songs,
+            key=lambda song: score_song(
+                user_prefs, asdict(song)
+            )[0],
+            reverse=True
+        )
+
+        return ranked_songs[:k]
 
     def explain_recommendation(self, user: UserProfile, song: Song) -> str:
-        # TODO: Implement explanation logic
-        return "Explanation placeholder"
+        user_prefs = self._get_preferences(user)
+        _, reasons = score_song(user_prefs, asdict(song))
+
+        return "; ".join(reasons)
 
 def load_songs(csv_path: str) -> List[Dict]:
     """Load songs from a CSV file and convert their numerical features."""

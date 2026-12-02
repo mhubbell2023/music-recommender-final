@@ -59,3 +59,21 @@ def test_explain_recommendation_returns_non_empty_string():
     explanation = rec.explain_recommendation(user, song)
     assert isinstance(explanation, str)
     assert explanation.strip() != ""
+    assert "genre" in explanation.lower()
+    assert "mood" in explanation.lower()
+
+def test_recommend_ranks_songs_regardless_of_input_order():
+    user = UserProfile(
+        favorite_genre="pop",
+        favorite_mood="happy",
+        target_energy=0.8,
+        likes_acoustic=False,
+    )
+
+    rec = make_small_recommender()
+    rec.songs.reverse()
+
+    results = rec.recommend(user, k=2)
+
+    assert results[0].genre == "pop"
+    assert results[0].mood == "happy"
